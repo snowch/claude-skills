@@ -92,6 +92,7 @@ Copy `templates/scenes.json` and write one scene per step:
 Rules:
 - Lead with the benefit. Take the positioning, product names and figures from the user's deck, blog or README. Never name or compare against alternatives unless the user asks.
 - Only claim what the app actually does. Check the code when unsure. If something is designed but not built, say so on screen and in the narration.
+- Humanize it: if the `humanizer` skill is installed, run it on every scene's `text` so the narration sounds like a person, not a model (install it with `npx skills add blader/humanizer -g -y`; it loads in a new session). Keep the facts, figures, product names and claims as they are. Do it before step 3: a rewrite can add words that need pinning.
 - Show the user the talk track (`id`, `step` and `text` for every scene) and get a yes before recording. Wording changes after a take mean another take.
 
 ### 3. Make the narration and check every word of it
@@ -154,7 +155,7 @@ Send the three files in `out/` with a short note: the length, what changed since
 The same voice and checks turn a slide deck into a narrated walkthrough: each slide held for its narration, with captions and a shot list. It can stand alone or go either side of the demo video.
 
 1. **Slides:** export them at 3840×2160 into `WORKDIR/slides/`, either as numbered PNGs (`s-01.png` …) or as `deck.pdf` (from PowerPoint, Keynote or Google Slides), which `deck.py` renders with poppler's `pdftoppm` (`brew install poppler`). Use the final deck: any later wording change means new slides and new narration for that slide.
-2. **Talk track:** `WORKDIR/scenes.json`, one scene per narrated slide, in playing order: `id`, `slide` (its number, or put it in the id: `s07`), `step`, `text` and optional `say`, as for a demo. Skip slides the demo already shows. Add `"part": "part1"` / `"part2"` to split the walkthrough around a demo splice, and `"hold": 2.0` to hold a slide longer. The same rules apply: lead with the benefit, claim only what's built, and get the talk track approved first.
+2. **Talk track:** `WORKDIR/scenes.json`, one scene per narrated slide, in playing order: `id`, `slide` (its number, or put it in the id: `s07`), `step`, `text` and optional `say`, as for a demo, humanized as in step 2. Skip slides the demo already shows. Add `"part": "part1"` / `"part2"` to split the walkthrough around a demo splice, and `"hold": 2.0` to hold a slide longer. The same rules apply: lead with the benefit, claim only what's built, and get the talk track approved first.
 3. **Narrate and check:** `tts.py`, `phonemes.py` and `asr.py`, exactly as in step 3, with the same voice and speed as the demo.
 4. **Build:**
    ```bash
