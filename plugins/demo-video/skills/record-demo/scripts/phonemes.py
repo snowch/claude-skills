@@ -10,7 +10,7 @@ By default prints only the words most likely to go wrong: names, acronyms, numbe
 words with digits or punctuation inside. --all prints every word. Fix a bad one in the scene's "say"
 by respelling it ("Jason", "S D K", "Tess") or with exact phonemes: [Croissant](/kɹwɑːsˈɒnt/).
 
-Heteronyms (read, lives, live, record, ...: one spelling, two sounds) are always listed, with the sound
+Heteronyms (read, lives, live, record(s), permit(s), used, ...: one spelling, two sounds) are always listed, with the sound
 Kokoro chose and the exact pin for each meaning, worked out on this machine: Kokoro guesses the meaning
 from the grammar and sometimes gets it wrong ("You read the table" came out as "red"), and Whisper writes
 the same word either way, so asr.py can't catch it. Pin every one in "say", e.g. [read](/ɹˈɛd/); a pinned
@@ -47,6 +47,16 @@ HETERONYMS = {
     "tear": [("crying, 'teer'", "A tear fell."), ("rip, 'tair'", "Do not tear it.")],
     "row": [("line or boat, 'roe'", "A row of seats."), ("argument, rhymes with cow", "rau")],
     "wound": [("injury, 'woond'", "A deep wound."), ("turned, rhymes with sound", "He wound the clock.")],
+    # other forms: only the ones whose two meanings sound different
+    "records": [("noun, REC-ords", "Ten million records."), ("verb, re-CORDS", "It records each call.")],
+    "permits": [("noun, PER-mits", "The permits are checked."), ("verb, per-MITS", "It permits access.")],
+    "objects": [("noun, OB-jects", "The objects are stored."), ("verb, ob-JECTS", "Nobody objects to it.")],
+    "projects": [("noun, PROJ-ects", "Our projects are here."), ("verb, pro-JECTS", "It projects the data.")],
+    "presents": [("noun, PREZ-ents", "prezzents"), ("verb, pre-ZENTS", "She presents the results.")],
+    "uses": [("noun, 'yoos-iz'", "yooses"), ("verb, 'yooz-iz'", "It uses the cluster.")],
+    "used": [("'yoozd': we used it, a used car", "We used the cluster."), ("'used to', 'yoost'", "We used to do it by hand.")],
+    "winds": [("air, 'winds'", "The winds blow."), ("turns, 'wynds'", "It winds the cable.")],
+    "tears": [("crying, 'teers'", "Tears fell."), ("rips, 'tairs'", "It tears the sheet.")],
 }
 _pins = {}
 
